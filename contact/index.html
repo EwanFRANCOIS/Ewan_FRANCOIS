@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>Me contacter – Ewan François</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="../index.html" class="logo">Accueil</a>
+      <nav class="nav-links">
+        <a href="../projet/index.html">Découvrir mes projets ▾</a>
+        <a href="index.html" class="active">Me contacter</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-title">
+      <h1>Me contacter</h1>
+      <p>Si vous souhaitez réaliser un projet avec moi vous pouvez soit m'envoyer un mail ou bien me contacter sur mes réseaux sociaux !</p>
+    </section>
+    <hr class="separator">
+
+    <div class="contact-layout">
+      <div class="contact-cards">
+        <div class="card contact-card"><div class="ico">✉</div><div><small>E-mail : ewan.francois299@gmail.com</small><a href="mailto:ewan.francois299@gmail.com">ewan.francois299@gmail.com</a></div></div>
+        <div class="card contact-card"><div class="ico">📞</div><div><small>Téléphone</small><a href="tel:+33788706587">07 88 70 65 87</a></div></div>
+        <div class="card contact-card"><div class="ico">📍</div><div><small>Localisation</small><strong>Aix-en-Provence</strong></div></div>
+        <div class="card contact-card"><div><small>Discord : korenova0</small></div>
+      </div>
+
+      <div class="card">
+        <h2>Envoyer un message</h2>
+        <form id="contact-form" action="https://formsubmit.co/ewan.francois299@gmail.com" method="POST">
+          <label>Votre nom<input type="text" id="nom" required></label>
+          <label>Objet<input type="text" id="objet" required></label>
+          <label>Message<textarea id="message" required></textarea></label>
+          <button type="submit" class="btn btn-green btn-lg">Envoyer</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Ouvre le client mail avec le message pré-rempli (pas de serveur nécessaire)
+    document.getElementById("contact-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var nom = document.getElementById("nom").value;
+      var objet = encodeURIComponent(document.getElementById("objet").value);
+      var corps = encodeURIComponent(document.getElementById("message").value + "\n\n" + nom);
+      window.location.href = "mailto:ewan.francois299@gmail.com?subject=" + objet + "&body=" + corps;
+    });
+  </script>
+</body>
+</html>

@@ -168,3 +168,23 @@ form button { align-self: flex-start; border: none; cursor: pointer; font: inher
   .stats { flex-direction: column; }
   .contact-layout { grid-template-columns: 1fr; }
 }
+
+/* ---------- Correctifs d'espacement + amélioration contact ---------- */
+/* Les conteneurs en flex ont déjà un "gap" : on supprime la marge en double */
+.sidebar .card + .card,
+.contact-cards .card + .card { margin-top: 0; }
+
+.contact-layout { grid-template-columns: 360px 1fr; }
+.contact-cards { gap: 12px; }
+.contact-card { padding: 16px 20px; transition: border-color .15s, transform .15s; }
+.contact-card:hover { border-color: var(--green); }
+.contact-card .ico { flex-shrink: 0; }
+.contact-card > div:last-child { min-width: 0; }
+.contact-card a, .contact-card strong { overflow-wrap: anywhere; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.hidden { display: none; }
+.form-status { padding: 12px 14px; border-radius: 10px; font-size: 15px; }
+.form-status.ok { background: var(--green-dark); color: var(--green); }
+.form-status.error { background: #3a1d1d; color: #ff8c8c; }
+.form-status a { text-decoration: underline; }
+@media (max-width: 900px) { .form-row { grid-template-columns: 1fr; } }

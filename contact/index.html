@@ -22,38 +22,83 @@
   <main class="container">
     <section class="page-title">
       <h1>Me contacter</h1>
-      <p>Si vous souhaitez réaliser un projet avec moi vous pouvez soit m'envoyer un mail ou bien me contacter sur mes réseaux sociaux !</p>
+      <p>Si vous souhaitez réaliser un projet avec moi, vous pouvez m'envoyer un mail ou me contacter sur mes réseaux sociaux !</p>
     </section>
     <hr class="separator">
 
     <div class="contact-layout">
+
       <div class="contact-cards">
-        <div class="card contact-card"><div class="ico">✉</div><div><small>E-mail : ewan.francois299@gmail.com</small><a href="mailto:ewan.francois299@gmail.com">ewan.francois299@gmail.com</a></div></div>
-        <div class="card contact-card"><div class="ico">📞</div><div><small>Téléphone</small><a href="tel:+33788706587">07 88 70 65 87</a></div></div>
-        <div class="card contact-card"><div class="ico">📍</div><div><small>Localisation</small><strong>Aix-en-Provence</strong></div></div>
-        <div class="card contact-card"><div><small>Discord : korenova0</small></div>
+        <div class="card contact-card">
+          <div class="ico">✉</div>
+          <div><small>E-mail</small><a href="mailto:ewan.francois299@gmail.com">ewan.francois299@gmail.com</a></div>
+        </div>
+        <div class="card contact-card">
+          <div class="ico">📞</div>
+          <div><small>Téléphone</small><a href="tel:+33788706587">07 88 70 65 87</a></div>
+        </div>
+        <div class="card contact-card">
+          <div class="ico">📍</div>
+          <div><small>Localisation</small><strong>Aix-en-Provence</strong></div>
+        </div>
+        <div class="card contact-card">
+          <div class="ico">💬</div>
+          <div><small>Discord</small><strong>korenova0</strong></div>
+        </div>
       </div>
 
       <div class="card">
         <h2>Envoyer un message</h2>
         <form id="contact-form" action="https://formsubmit.co/ewan.francois299@gmail.com" method="POST">
-          <label>Votre nom<input type="text" id="nom" required></label>
-          <label>Objet<input type="text" id="objet" required></label>
-          <label>Message<textarea id="message" required></textarea></label>
+          <div class="form-row">
+            <label>Votre nom<input type="text" name="name" required></label>
+            <label>Votre e-mail<input type="email" name="email" required></label>
+          </div>
+          <label>Objet<input type="text" name="_subject" required></label>
+          <label>Message<textarea name="message" required></textarea></label>
+
+          <!-- Options FormSubmit : anti-spam + e-mail en tableau -->
+          <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off">
+          <input type="hidden" name="_template" value="table">
+
+          <div id="form-status" class="form-status hidden" role="status"></div>
           <button type="submit" class="btn btn-green btn-lg">Envoyer</button>
         </form>
       </div>
+
     </div>
   </main>
 
   <script>
-    // Ouvre le client mail avec le message pré-rempli (pas de serveur nécessaire)
-    document.getElementById("contact-form").addEventListener("submit", function (e) {
+    // Envoi sans quitter la page (FormSubmit version AJAX)
+    var form = document.getElementById("contact-form");
+    var status = document.getElementById("form-status");
+
+    function show(type, html) {
+      status.className = "form-status " + type;
+      status.innerHTML = html;
+    }
+
+    form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var nom = document.getElementById("nom").value;
-      var objet = encodeURIComponent(document.getElementById("objet").value);
-      var corps = encodeURIComponent(document.getElementById("message").value + "\n\n" + nom);
-      window.location.href = "mailto:ewan.francois299@gmail.com?subject=" + objet + "&body=" + corps;
+      show("ok", "Envoi en cours…");
+      fetch("https://formsubmit.co/ajax/ewan.francois299@gmail.com", {
+        method: "POST",
+        headers: { "Accept": "application/json" },
+        body: new FormData(form)
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          if (data.success === "true" || data.success === true) {
+            show("ok", "Merci, votre message a bien été envoyé !");
+            form.reset();
+          } else {
+            throw new Error(data.message || "Erreur");
+          }
+        })
+        .catch(function () {
+          show("error", "L'envoi a échoué. Vous pouvez m'écrire directement à <a href=\"mailto:ewan.francois299@gmail.com\">ewan.francois299@gmail.com</a>.");
+        });
     });
   </script>
 </body>

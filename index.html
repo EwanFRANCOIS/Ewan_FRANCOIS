@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mon Portfolio</title>
+  <title>Ewan François – Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
@@ -13,35 +13,27 @@
   <!-- Barre de navigation -->
   <header class="navbar">
     <div class="container navbar-inner">
-      <a href="#" class="logo">Accueil</a>
+      <a href="#Accueil" class="logo">Accueil</a>
       <nav class="nav-links">
-        <a href="#">Découvrir mes projets ▾</a>
-        <a href="#">Me contacter</a>
+        <a href="#projets">Découvrir mes projets ▾</a>
+        <a href="#contact">Me contacter</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
 
-    <!-- En-tête du projet -->
-    <section class="project-header">
-      <div class="project-icon">🔥</div>
+    <!-- En-tête : présentation -->
+    <section id="Accueil" class="project-header">
+      <img class="project-photo" src="img/photo.jpg" alt="Photo de Ewan François">
       <div class="project-info">
-        <h1>Nom du projet</h1>
-        <p class="summary">Une courte description de ton projet ou de toi-même, en une ou deux lignes maximum.</p>
+        <h1>FRANCOIS Ewan</h1>
+        <p class="summary">Étudiant en 2ème année de BUT Informatique à l'IUT d'Aix-en-Provence, je recherche un stage pour la fin de cette année. Autonome, rigoureux et motivé, je souhaite contribuer activement à des projets informatiques concrets tout en développant mes compétences techniques.</p>
         <div class="meta">
-          <span>⬇ 261,8 M vues</span>
+          <span class="pill">Étudiant en informatique</span>
           <span class="dot"></span>
-          <span>♡ 43,4 k abonnés</span>
-          <span class="dot"></span>
-          <span class="pill">Optimisation</span>
+          <span>📍 Aix-en-Provence</span>
         </div>
-      </div>
-      <div class="project-actions">
-        <a href="#" class="btn btn-green btn-lg">⬇ Télécharger</a>
-        <button class="icon-btn round" aria-label="Aimer">♡</button>
-        <button class="icon-btn round" aria-label="Enregistrer">🔖</button>
-        <button class="icon-btn plain" aria-label="Plus">⋮</button>
       </div>
     </section>
 
@@ -52,60 +44,113 @@
       <!-- Colonne principale -->
       <div class="content-col">
         <div class="tabs">
-          <a href="#" class="tab active">Description</a>
-          <a href="#" class="tab">Galerie</a>
-          <a href="#" class="tab">Journal des modifications</a>
-          <a href="#" class="tab">Versions</a>
+          <a href="#experience" class="tab active">Expérience</a>
+          <a href="#projets" class="tab">Projets réalisés</a>
+          <a href="#transversales" class="tab">Compétences transversales</a>
         </div>
 
-        <article class="card description">
-          <p><strong>Ceci est ton texte d'introduction.</strong> Présente-toi, explique ce que tu fais et ce que tu recherches. Tu peux aussi <a href="#">m'offrir un café</a>.</p>
-          <div class="badges">
-            <a href="#" class="badge">Me soutenir sur <b class="blue">Ko-fi</b></a>
-            <a href="#" class="badge">Discuter sur <b class="blue">Discord</b></a>
+        <article id="experience" class="card">
+          <h2>Expérience professionnelle</h2>
+          <div class="entry">
+            <h3>Réalisation d'un stage en 2023</h3>
+            <p class="where">Théâtre Durance – Château-Arnoux-Saint-Auban</p>
+            <ul>
+              <li>Mise en œuvre et aide pour la réalisation d'une mise en place de l'événement « Les Escapades ».</li>
+              <li>Aide au niveau des matériels informatiques et technologiques.</li>
+            </ul>
           </div>
-          <div class="image-placeholder">Ton image / capture d'écran ici</div>
+        </article>
+
+        <article id="projets" class="card">
+          <h2>Projets réalisés (SAE de formation)</h2>
+          <div class="entry">
+            <h3>Conception d'un site web dynamique (Matheopolis)</h3>
+            <ul>
+              <li>Conception d'un site web entièrement autonome et dynamique tout en respectant le cahier des charges d'un client (front-end et back-end).</li>
+              <li>Mise en place d'une structure MVC.</li>
+            </ul>
+          </div>
+          <div class="entry">
+            <h3>Création d'une interface homme-machine</h3>
+            <ul>
+              <li>Création d'une IHM pour une thèse sous Workflow professionnelles.</li>
+              <li>Mise en place d'une structure FXML et Java.</li>
+            </ul>
+          </div>
+          <div class="entry">
+            <h3>Création d'une simulation dynamique et autonome en Java</h3>
+            <ul>
+              <li>Structure autonome importante entre classes, hiérarchie importante.</li>
+              <li>Écriture et optimisation de code Java tout en améliorant la qualité du développement.</li>
+            </ul>
+          </div>
+          <div class="entry">
+            <h3>Comparaison d'algorithmes</h3>
+            <ul>
+              <li>Étude de différents algorithmes implémentés en C++.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article id="transversales" class="card">
+          <h2>Compétences transversales</h2>
+          <div class="entry">
+            <p>Autonomie &amp; prise d'initiative · Rigueur &amp; sens de l'organisation · Sens de l'adaptation</p>
+          </div>
+          <div class="entry">
+            <p>Travail en équipe · Curiosité technique · Respect des délais et procédures</p>
+          </div>
         </article>
       </div>
 
       <!-- Barre latérale -->
       <aside class="sidebar">
-        <div class="card">
-          <h2>Compatibilité</h2>
-          <h3>Minecraft: Java Edition</h3>
-          <div class="chips">
-            <span class="chip">26.4</span><span class="chip">26.3</span><span class="chip">26.2</span>
-            <span class="chip">26.1.x</span><span class="chip">1.21.x</span><span class="chip">1.20.x</span>
-            <span class="chip">1.19.x</span><span class="chip">1.18.x</span><span class="chip">1.17.x</span>
-            <span class="chip">1.16.3–1.16.5</span>
-          </div>
-          <h3>Plateformes</h3>
-          <div class="chips">
-            <span class="chip platform fabric">Fabric</span>
-            <span class="chip platform neoforge">NeoForge</span>
-            <span class="chip platform quilt">Quilt</span>
-          </div>
-          <h3>Environnements pris en charge</h3>
-          <div class="chips"><span class="chip">🖥 Côté client</span></div>
-        </div>
-
-        <div class="card">
-          <h2>Liens</h2>
-          <ul class="links">
-            <li><a href="#">⚠ Signaler un problème ↗</a></li>
-            <li><a href="#">&lt;&gt; Voir la source ↗</a></li>
-            <li><a href="#">📖 Visiter le wiki ↗</a></li>
-            <li><a href="#">💬 Rejoindre le serveur Discord ↗</a></li>
-          </ul>
-          <hr class="separator thin">
-          <ul class="links">
-            <li><a href="#">💗 Faire un don sur Ko-fi ↗</a></li>
+        <div id="contact" class="card">
+          <h2>Contact</h2>
+          <ul class="contact-list">
+            <li>📞 <a href="tel:+33788706587">07 88 70 65 87</a></li>
+            <li>✉ <a href="mailto:ewan.francois299@gmail.com">ewan.francois299@gmail.com</a></li>
+            <li>📍 Aix-en-Provence</li>
+            <li>🌐 <a href="#">[site web]</a></li>
           </ul>
         </div>
 
         <div class="card">
-          <h2>Tags</h2>
-          <div class="chips"><span class="chip">Optimisation</span></div>
+          <h2>Formation</h2>
+          <ul class="timeline">
+            <li><span class="year">2026</span><div class="title">1ère année BUT Informatique</div><div class="place">IUT Aix-en-Provence</div></li>
+            <li><span class="year">2025</span><div class="title">Bac Technologique</div><div class="place">SIN</div></li>
+            <li><span class="year">2025</span><div class="title">Brevet des Collèges</div></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>Compétences</h2>
+          <div class="skill-group">
+            <h3>Langages</h3>
+            <div class="chips"><span class="chip">C++</span><span class="chip">Java</span><span class="chip">PHP</span><span class="chip">Python</span><span class="chip">Assembleur</span><span class="chip">Git</span></div>
+          </div>
+          <div class="skill-group">
+            <h3>Système</h3>
+            <div class="chips"><span class="chip">Linux</span><span class="chip">Windows</span></div>
+          </div>
+          <div class="skill-group">
+            <h3>Base de données</h3>
+            <div class="chips"><span class="chip">Modélisation</span><span class="chip">SQL</span><span class="chip">PostgreSQL</span></div>
+          </div>
+          <div class="skill-group">
+            <h3>Web</h3>
+            <div class="chips"><span class="chip">HTML/CSS</span><span class="chip">PHP</span><span class="chip">Création de site</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Langues</h2>
+          <ul class="langs">
+            <li><strong>Français</strong> – Natif</li>
+            <li><strong>Anglais</strong> – Avancé</li>
+            <li><strong>Espagnol</strong> – Débutant</li>
+          </ul>
         </div>
       </aside>
 

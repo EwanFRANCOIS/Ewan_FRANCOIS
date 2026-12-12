@@ -101,3 +101,27 @@ a { color: inherit; text-decoration: none; }
   .project-header { flex-wrap: wrap; }
   .project-actions { width: 100%; }
 }
+
+/* ---------- Ajouts CV ---------- */
+html { scroll-behavior: smooth; }
+section[id], article[id] { scroll-margin-top: 20px; }
+.project-photo { width: 120px; height: 120px; flex-shrink: 0; border-radius: 50%; object-fit: cover; background: var(--card); border: 3px solid var(--border); }
+.card + .card { margin-top: 16px; }
+.card h2 { color: var(--text); font-size: 20px; margin-bottom: 14px; }
+.entry + .entry { margin-top: 18px; }
+.entry h3 { color: var(--text); font-size: 16px; margin-bottom: 4px; }
+.entry .where { font-size: 14px; color: var(--green); margin-bottom: 6px; }
+.entry ul { padding-left: 20px; font-size: 15px; }
+.entry li + li { margin-top: 4px; }
+.entry p { font-size: 15px; }
+.contact-list { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 15px; }
+.contact-list a { color: var(--text); font-weight: 500; }
+.contact-list a:hover { color: var(--green); text-decoration: underline; }
+.timeline { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.timeline .year { color: var(--green); font-weight: 600; font-size: 14px; }
+.timeline .title { color: var(--text); font-size: 15px; font-weight: 500; }
+.timeline .place { font-size: 14px; }
+.skill-group + .skill-group { margin-top: 12px; }
+.skill-group h3 { margin: 0 0 6px; }
+.langs { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
+.langs strong { color: var(--text); font-weight: 500; }

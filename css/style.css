@@ -188,3 +188,11 @@ form button { align-self: flex-start; border: none; cursor: pointer; font: inher
 .form-status.error { background: #3a1d1d; color: #ff8c8c; }
 .form-status a { text-decoration: underline; }
 @media (max-width: 900px) { .form-row { grid-template-columns: 1fr; } }
+
+/* ---------- Sections de la page Projets ---------- */
+.project-section { margin-top: 56px; }
+.project-section:first-of-type { margin-top: 8px; }
+.project-section h2 { color: var(--text); font-size: 24px; line-height: 1.2; margin-bottom: 12px; }
+.project-section h2::before { content: ""; display: inline-block; width: 6px; height: 22px; margin-right: 12px; border-radius: 3px; background: var(--green); vertical-align: -3px; }
+.project-section .separator { margin-bottom: 24px; }
+main.container { padding-bottom: 64px; }

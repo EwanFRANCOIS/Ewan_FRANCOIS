@@ -215,3 +215,11 @@ main.container { padding-bottom: 64px; }
   user-select: none;
   color: #a78bfa; /* à adapter à la couleur d'accent de ton site */
 }
+
+.project-card .ico { overflow: hidden; }
+.project-card .ico img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;          /* remplit le carré sans déformer */
+  image-rendering: pixelated; /* garde le pixel art net */
+}

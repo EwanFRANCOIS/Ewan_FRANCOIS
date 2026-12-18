@@ -199,3 +199,19 @@ main.container { padding-bottom: 64px; }
 
 /* Ancres : laisse un peu d'air en haut après le clic sur le bouton */
 .project-section { scroll-margin-top: 24px; }
+
+.raven-card {
+  display: flex;
+  justify-content: center;
+  padding: 12px 24px;
+}
+
+#raven {
+  margin: 0;
+  font-family: "Courier New", Consolas, monospace;
+  font-size: 16px;
+  line-height: 1.15;
+  white-space: pre;
+  user-select: none;
+  color: #a78bfa; /* à adapter à la couleur d'accent de ton site */
+}

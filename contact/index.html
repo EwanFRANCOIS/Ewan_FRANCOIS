@@ -79,6 +79,12 @@
       statusBox.innerHTML = html;
     }
 
+    function escapeHtml(t) {
+      return String(t).replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    }
+
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       show("ok", "Envoi en cours…");
@@ -87,17 +93,25 @@
         headers: { "Accept": "application/json" },
         body: new FormData(form)
       })
-        .then(function (r) { return r.json(); })
+        .then(function (r) {
+          return r.json()
+            .catch(function () { return {}; })
+            .then(function (d) { d._http = r.status; return d; });
+        })
         .then(function (data) {
           if (data.success === "true" || data.success === true) {
             show("ok", "Merci, votre message a bien été envoyé !");
             form.reset();
           } else {
-            throw new Error(data.message || "Erreur");
+            throw new Error(data.message || ("Réponse HTTP " + data._http));
           }
         })
-        .catch(function () {
-          show("error", "L'envoi a échoué. Vous pouvez m'écrire directement à <a href=\"mailto:ewan.francois299@gmail.com\">ewan.francois299@gmail.com</a>.");
+        .catch(function (err) {
+          console.error("FormSubmit :", err);
+          show("error",
+            "L'envoi a échoué. Vous pouvez m'écrire directement à " +
+            "<a href=\"mailto:ewan.francois299@gmail.com\">ewan.francois299@gmail.com</a>." +
+            "<br><small>Détail : " + escapeHtml(err.message) + "</small>");
         });
     });
   </script>

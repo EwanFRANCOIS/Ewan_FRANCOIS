@@ -72,11 +72,11 @@
   <script>
     // Envoi sans quitter la page (FormSubmit version AJAX)
     var form = document.getElementById("contact-form");
-    var status = document.getElementById("form-status");
+    var statusBox = document.getElementById("form-status");
 
     function show(type, html) {
-      status.className = "form-status " + type;
-      status.innerHTML = html;
+      statusBox.className = "form-status " + type;
+      statusBox.innerHTML = html;
     }
 
     form.addEventListener("submit", function (e) {

@@ -99,10 +99,12 @@
       <h2>Projets personnels</h2>
       <hr class="separator">
       <div class="project-grid">
-        <article class="project-card">
-          <div class="ico"><img src="../images/sophia.png" alt="Logo Matheopolis"></div>
-          <h3>Création d'une IA</h3>
+        <article class="project-card project-card--interactive" id="card-sophia"
+                 role="button" tabindex="0" aria-expanded="false" aria-controls="sophia-details">
+          <div class="ico"><img src="../images/sophia.png" alt="Logo Sophia"></div>
+          <h3>Sophia</h3>
           <p>Mise en place avec Ollama d'une IA interactif avec son environnement et le bureau. (projet toujours en cours)</p>
+          <p class="hint">Cliquez pour voir plus</p>
           <div class="chips"><span class="chip">Python</span><span class="chip">Ollama</span></div>
         </article>
         <article class="project-card">
@@ -118,6 +120,36 @@
           <div class="chips"><span class="chip">python</span><span class="chip">pygame</span></div>
         </article>
       </div>
+      <section id="sophia-details" class="project-expand" hidden aria-label="Détails du projet Sophia">
+        <div class="project-expand-inner">
+          <div class="project-expand-header">
+            <h3>Sophia</h3>
+            <button type="button" class="project-expand-close" id="close-sophia" aria-label="Fermer les détails">✕</button>
+          </div>
+          <p>
+            Projet que j'ai théorisé il y a 1 an, j'ai toujours rêvé d'avoir une petite IA capable de se balader et d'intéragir avec mon bureau
+            tout en parlant. En voyant de nombreuse vidéo à ce sujet j'ai voulu me lancer et essayer.
+          </p>
+          <br>
+          <p>
+            Sophia se base sur plusieurs idée et inspiration sur d'autre modèle populaire comme "NeuroSama" par exemple de Vedal.
+            Pour ma part, j'ai voulu vraiment essayer de faire mon modèle à moi mais c'était beaucoup trop dur et demandé beaucoup trop de connaisance
+            pour que je puisse faire ce projet seul.
+          </p>
+          <br>
+          <p>
+            Je me suis donc pour ce projet beaucoup aidé de forum, vidéo et de modèle LLM pour m'apprendre les bases de l'IA mais aussi des squelettes
+            ou corps pour que je puisse donner vie à Sophia. Je tente aujourd'hui de mon mieux pour apprendre de ce projet mais aussi pour l'améliorer grâce
+            aux connaissance que j'ai pu obtenir dans ce projet.
+          </p>
+          <br>            
+          <ul>
+            <li><strong>Objectif :</strong> automatisation et interaction contextuelle locale.</li>
+            <li><strong>Stack :</strong> Python, Ollama, Rust (backend), Node.js, HTML & CSS, JavaScript</li>
+            <li><strong>Statut :</strong> en cours de développement.</li>
+          </ul>
+        </div>
+      </section>
     </section>
 
     <!-- Réussite -->

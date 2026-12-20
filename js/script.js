@@ -130,3 +130,32 @@ blocImageElements.forEach(element => observer.observe(element));
     });
     ravenObserver.observe(el);
 })();
+
+
+(() => {
+    const card = document.getElementById('card-sophia');
+    const panel = document.getElementById('sophia-details');
+    const closeBtn = document.getElementById('close-sophia');
+    if (!card || !panel) return;
+
+    const toggle = (forceState) => {
+      const isOpen = typeof forceState === 'boolean' ? forceState : panel.hidden;
+      panel.hidden = !isOpen;
+      card.setAttribute('aria-expanded', String(isOpen));
+      if (isOpen) {
+        panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    };
+
+    card.addEventListener('click', () => toggle());
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggle();
+      }
+    });
+    closeBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggle(false);
+    });
+})();

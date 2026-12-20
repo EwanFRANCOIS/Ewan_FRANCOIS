@@ -223,3 +223,43 @@ main.container { padding-bottom: 64px; }
   object-fit: cover;          /* remplit le carré sans déformer */
   image-rendering: pixelated; /* garde le pixel art net */
 }
+
+.project-card--interactive {
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.project-card--interactive:hover,
+.project-card--interactive[aria-expanded="true"] {
+  transform: translateY(-2px);
+}
+
+.project-expand {
+  grid-column: 1 / -1;
+  margin-top: 18px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+  overflow: hidden;
+}
+
+.project-expand-inner {
+  padding: 20px 24px;
+}
+
+.project-expand-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.project-expand-close {
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  color: inherit;
+  cursor: pointer;
+  padding: 4px 10px;
+}

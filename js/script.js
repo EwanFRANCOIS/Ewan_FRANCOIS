@@ -1,132 +1,251 @@
 const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
-        if(entry.isIntersecting) {
-            console.log(entry.target);
+        if (entry.isIntersecting) {
             entry.target.classList.add("show");
-        } 
-        else {
+        } else {
             entry.target.classList.remove("show");
         }
-    })
-}, {})
+    });
+}, { threshold: 0.1 });
 
-const blocTextElements = document.querySelectorAll(".blocText");
-const blocTextPortofolioElements = document.querySelectorAll(".blocTextPortofolio");
-const blocTextContactElements = document.querySelectorAll(".blocTextContact");
-const blocImageElements = document.querySelectorAll(".image");
-
-blocTextElements.forEach(element => observer.observe(element));
-blocTextPortofolioElements.forEach(element => observer.observe(element));
-blocTextContactElements.forEach(element => observer.observe(element));
-blocImageElements.forEach(element => observer.observe(element));
+document
+    .querySelectorAll(".blocText, .blocTextPortofolio, .blocTextContact, .image")
+    .forEach((element) => observer.observe(element));
 
 (function () {
-    const el = document.getElementById("raven");
-    if (!el) return; // pas de corbeau sur cette page
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        ["raven", "raven-2"].forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) {
+                el.textContent = [
+                    "    __",
+                    "  >(o )___",
+                    "   (  ._> /",
+                    "    '---'",
+                    "   __|_|_____"
+                ].join("\n");
+            }
+        });
+        return;
+    }
 
-    const WIDTH = 24;
-    const draw = (lines) => {
-        el.textContent = lines.map(l => l.padEnd(WIDTH)).join("\n");
-    };
-
-    // --- Les images -------------------------------------------------
-    const idle = [
-        "    __",
-        "  >(o )___",
-        "   (  ._> /",
-        "    '---'",
-        "   __|_|_____"
-    ];
-    const blink = [
-        "    __",
-        "  >(- )___",
-        "   (  ._> /",
-        "    '---'",
-        "   __|_|_____"
-    ];
-    const lookAway = [
-        "    __",
-        "  >( o)___",
-        "   (  ._> /",
-        "    '---'",
-        "   __|_|_____"
-    ];
-    const wingsMid = [
-        "  \\  __  /",
-        "   \\(o )/__",
-        "   (  ._>  /",
-        "    '---'",
-        "   __|_|_____"
-    ];
-    const wingsUp = [
-        " \\\\\\ __ ///",
-        "  \\\\(o )//",
-        "   (  ._>",
-        "    '---'",
-        "   __|_|_____"
-    ];
-    const cawOpen = [
-        "    __",
-        "  >(O )___   CROA !",
-        "   (  ._> /",
-        "    '---'",
-        "   __|_|_____"
-    ];
-
-    // --- Utilitaires ------------------------------------------------
-    const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+    const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
     const rand = (min, max) => min + Math.random() * (max - min);
 
-    async function play(frames, delay) {
-        for (const f of frames) {
-            draw(f);
-            await sleep(delay);
-        }
-        draw(idle);
+    function mirrorLine(line) {
+        const swap = { "<": ">", ">": "<", "(": ")", ")": "(", "/": "\\", "\\": "/" };
+        return [...line]
+            .reverse()
+            .map((ch) => swap[ch] ?? ch)
+            .join("");
     }
 
-    // --- Les actions possibles (w = poids : plus il est grand, plus c'est fréquent)
-    const actions = [
-        { w: 5, run: () => play([blink], 140) },
-        { w: 3, run: () => play([lookAway, lookAway, lookAway, idle, idle, lookAway], 350) },
-        { w: 2, run: () => play([blink, idle, blink], 130) },
-        { w: 2, run: () => play([wingsMid, wingsUp, wingsMid, wingsUp, wingsMid], 160) },
-        { w: 1, run: () => play([cawOpen, idle, cawOpen, idle, cawOpen], 450) }
-    ];
-    const totalWeight = actions.reduce((sum, a) => sum + a.w, 0);
+    const FRAMES = {
+        idle: [
+            "    __",
+            "  >(o )___",
+            "   (  ._> /",
+            "    '---'",
+            "   __|_|_____"
+        ],
+        blink: [
+            "    __",
+            "  >(- )___",
+            "   (  ._> /",
+            "    '---'",
+            "   __|_|_____"
+        ],
+        lookAway: [
+            "    __",
+            "  >( o)___",
+            "   (  ._> /",
+            "    '---'",
+            "   __|_|_____"
+        ],
+        tilt: [
+            "     __",
+            "  > (o )__",
+            "   (  ._> /",
+            "    '---'",
+            "   __|_|_____"
+        ],
+        hop: [
+            "    __",
+            "  >(o )___",
+            "   (  ._> /",
+            "    '---'",
+            "    _|_|____"
+        ],
+        wingsMid: [
+            "  \\  __  /",
+            "   \\(o )/__",
+            "   (  ._>  /",
+            "    '---'",
+            "   __|_|_____"
+        ],
+        wingsUp: [
+            " \\\\\\ __ ///",
+            "  \\\\(o )//",
+            "   (  ._>",
+            "    '---'",
+            "   __|_|_____"
+        ],
+        cawOpen: [
+            "    __",
+            "  >(O )___   CROA !",
+            "   (  ._> /",
+            "    '---'",
+            "   __|_|_____"
+        ],
+        cawSoft: [
+            "    __",
+            "  >(o )___   croa...",
+            "   (  ._> /",
+            "    '---'",
+            "   __|_|_____"
+        ]
+    };
 
-    function pickAction() {
-        let r = Math.random() * totalWeight;
-        for (const a of actions) {
-            r -= a.w;
-            if (r <= 0) return a;
+    function createRaven(el, options = {}) {
+        if (!el) return null;
+
+        const {
+            flip = false,
+            minPause = 1400,
+            maxPause = 3800,
+            onCaw = null
+        } = options;
+
+        const formatFrames = (frames) =>
+            frames.map((lines) => {
+                const transformed = flip ? lines.map(mirrorLine) : lines;
+                const width = Math.max(24, ...transformed.map((l) => l.length));
+                return transformed.map((l) => l.padEnd(width)).join("\n");
+            });
+
+        const idleText = formatFrames([FRAMES.idle])[0];
+        let inView = false;
+        let running = false;
+        let animToken = 0;
+
+        const drawFrame = (frameText) => {
+            el.textContent = frameText;
+        };
+
+        async function play(frameKeys, delay, token) {
+            const sequence = formatFrames(frameKeys.map((k) => FRAMES[k]));
+            for (const frame of sequence) {
+                if (token !== animToken) return;
+                drawFrame(frame);
+                await sleep(delay);
+            }
+            if (token === animToken) {
+                drawFrame(idleText);
+            }
         }
-        return actions[0];
+
+        const actions = [
+            { w: 5, run: (t) => play(["blink"], 130, t) },
+            { w: 2, run: (t) => play(["blink", "idle", "blink"], 120, t) },
+            { w: 3, run: (t) => play(["lookAway", "lookAway", "idle", "tilt", "tilt", "idle"], 280, t) },
+            { w: 2, run: (t) => play(["hop", "wingsMid", "hop", "idle"], 150, t) },
+            { w: 2, run: (t) => play(["wingsMid", "wingsUp", "wingsMid", "wingsUp", "wingsMid"], 145, t) },
+            {
+                w: 1.4,
+                run: async (t) => {
+                    await play(["cawOpen", "idle", "cawOpen", "idle"], 340, t);
+                    if (t === animToken && typeof onCaw === "function") {
+                        onCaw();
+                    }
+                }
+            }
+        ];
+
+        const totalWeight = actions.reduce((sum, a) => sum + a.w, 0);
+
+        function pickAction() {
+            let r = Math.random() * totalWeight;
+            for (const a of actions) {
+                r -= a.w;
+                if (r <= 0) return a;
+            }
+            return actions[0];
+        }
+
+        async function triggerReaction(style = "cawSoft") {
+            const token = ++animToken;
+            await play([style, "idle", "blink"], 240, token);
+        }
+
+        async function loop() {
+            if (running) return;
+            running = true;
+            const token = animToken;
+
+            while (inView && token === animToken) {
+                await sleep(rand(minPause, maxPause));
+                if (!inView || token !== animToken) break;
+                await pickAction().run(token);
+            }
+
+            if (token === animToken) {
+                running = false;
+            }
+        }
+
+        drawFrame(idleText);
+
+        el.style.cursor = "pointer";
+        el.addEventListener("click", () => {
+            triggerReaction("cawOpen");
+            if (typeof onCaw === "function") {
+                setTimeout(() => onCaw(), 450);
+            }
+        });
+
+        const ravenObserver = new IntersectionObserver((entries) => {
+            inView = entries[0].isIntersecting;
+            if (inView) {
+                animToken++;
+                running = false;
+                loop();
+            } else {
+                animToken++;
+                running = false;
+                drawFrame(idleText);
+            }
+        }, { threshold: 0.2 });
+
+        ravenObserver.observe(el);
+
+        return { triggerReaction };
     }
 
-    // --- Boucle principale -----------------------------------------
-    draw(idle);
+    const raven1El = document.getElementById("raven");
+    const raven2El = document.getElementById("raven-2");
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raven1 = null;
+    let raven2 = null;
 
-    let inView = false;
-    let running = false;
-
-    async function loop() {
-        if (running) return;
-        running = true;
-        while (inView) {
-            await sleep(rand(1500, 4000));   // pause entre deux actions
-            if (!inView) break;
-            await pickAction().run();
+    raven1 = createRaven(raven1El, {
+        flip: false,
+        minPause: 1500,
+        maxPause: 3800,
+        onCaw: () => {
+            if (raven2 && Math.random() < 0.7) {
+                setTimeout(() => raven2.triggerReaction("cawSoft"), 320);
+            }
         }
-        running = false;
-    }
-
-    // Anime uniquement quand le corbeau est visible
-    const ravenObserver = new IntersectionObserver((entries) => {
-        inView = entries[0].isIntersecting;
-        if (inView) loop();
     });
-    ravenObserver.observe(el);
+
+    raven2 = createRaven(raven2El, {
+        flip: true,
+        minPause: 1900,
+        maxPause: 4500,
+        onCaw: () => {
+            if (raven1 && Math.random() < 0.7) {
+                setTimeout(() => raven1.triggerReaction("cawSoft"), 320);
+            }
+        }
+    });
 })();

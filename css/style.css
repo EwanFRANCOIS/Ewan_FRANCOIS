@@ -11,7 +11,7 @@
   --radius: 16px;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
   background: var(--bg);
@@ -36,7 +36,7 @@ a { color: inherit; text-decoration: none; }
 
 /* ---------- Boutons ---------- */
 .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 12px; font-weight: 600; transition: filter .15s; }
-.btn-green { background: var(--green); color: #052; color: #04301a; }
+.btn-green { background: var(--green); color: #04301a; }
 .btn-green:hover { filter: brightness(1.1); }
 .btn-lg { padding: 14px 20px; }
 .icon-btn { width: 40px; height: 40px; border: none; border-radius: 12px; background: var(--card); color: var(--text); font-size: 18px; cursor: pointer; }
@@ -170,7 +170,6 @@ form button { align-self: flex-start; border: none; cursor: pointer; font: inher
 }
 
 /* ---------- Correctifs d'espacement + amélioration contact ---------- */
-/* Les conteneurs en flex ont déjà un "gap" : on supprime la marge en double */
 .sidebar .card + .card,
 .contact-cards .card + .card { margin-top: 0; }
 
@@ -196,32 +195,46 @@ form button { align-self: flex-start; border: none; cursor: pointer; font: inher
 .project-section h2::before { content: ""; display: inline-block; width: 6px; height: 22px; margin-right: 12px; border-radius: 3px; background: var(--green); vertical-align: -3px; }
 .project-section .separator { margin-bottom: 24px; }
 main.container { padding-bottom: 64px; }
-
-/* Ancres : laisse un peu d'air en haut après le clic sur le bouton */
 .project-section { scroll-margin-top: 24px; }
 
+/* ---------- Corbeaux ASCII ---------- */
 .raven-card {
   display: flex;
   justify-content: center;
-  padding: 12px 24px;
+  align-items: center;
+  padding: 16px 24px;
+  overflow-x: auto;
 }
 
-#raven {
+.raven-card--pair {
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+#raven,
+#raven-2 {
   margin: 0;
   font-family: "Courier New", Consolas, monospace;
-  font-size: 16px;
+  font-size: clamp(0.75rem, 1.2vw, 1rem);
   line-height: 1.15;
   white-space: pre;
   user-select: none;
-  color: #a78bfa; /* à adapter à la couleur d'accent de ton site */
+  transition: transform 180ms ease, opacity 200ms ease;
 }
 
+#raven { color: #a78bfa; }
+#raven-2 { color: var(--green); }
+
+#raven:hover,
+#raven-2:hover { transform: translateY(-2px); }
+
+/* ---------- Cartes projets ---------- */
 .project-card .ico { overflow: hidden; }
 .project-card .ico img {
   width: 100%;
   height: 100%;
-  object-fit: cover;          /* remplit le carré sans déformer */
-  image-rendering: pixelated; /* garde le pixel art net */
+  object-fit: cover;
+  image-rendering: pixelated;
 }
 
 .project-card--interactive {
@@ -243,9 +256,7 @@ main.container { padding-bottom: 64px; }
   overflow: hidden;
 }
 
-.project-expand-inner {
-  padding: 20px 24px;
-}
+.project-expand-inner { padding: 20px 24px; }
 
 .project-expand-header {
   display: flex;

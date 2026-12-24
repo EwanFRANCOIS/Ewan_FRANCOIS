@@ -274,13 +274,3 @@ main.container { padding-bottom: 64px; }
   cursor: pointer;
   padding: 4px 10px;
 }
-
-.sophia-avatar {
-  float: right;
-  width: 160px;
-  max-width: 35%;
-  height: auto;
-  margin: 0 0 12px 20px;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-}
